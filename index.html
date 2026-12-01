@@ -3,20 +3,139 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f3f3f3">
     <title>Собери свой ДМБ календарь</title>
-    <script>
-      (function () {
-        var qs = new URLSearchParams(location.search);
-        if (!qs.has("inapp")) qs.set("inapp", "1");
-        var tail = qs.toString();
-        var target = "https://akhmadullins.github.io/eto-byl-son/" + (tail ? "?" + tail : "") + location.hash;
-        location.replace(target);
-      })();
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@560;700&display=swap" rel="stylesheet">
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+      })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=113666212", "ym");
+      ym(113666212, "init", {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
     </script>
-    <meta http-equiv="refresh" content="0;url=https://akhmadullins.github.io/eto-byl-son/?inapp=1">
     <style>
-      html, body { margin: 0; padding: 0; background: #f3f3f3; }
+      :root { --ink: #1a1a1a; --red: #b40000; --paper: #f3f3f3; --muted: #6f675e; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100dvh; background: var(--paper); color: var(--ink); }
+      body {
+        font-family: Manrope, system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        padding: calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+      }
+      .kicker {
+        margin: 0 0 4px;
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(22px, 5.5vw, 28px);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        text-align: center;
+      }
+      .dmb { color: var(--red); }
+      .card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        max-width: 400px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .preview {
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+        background: #fff;
+      }
+      .bullets {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        width: 100%;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .bullets li {
+        padding: 6px 0;
+        border-bottom: 1px solid #e8e8e8;
+      }
+      .bullets li:last-child { border-bottom: 0; }
+      .price {
+        margin: 0;
+        font-size: 15px;
+        text-align: center;
+      }
+      .price strong { color: var(--red); font-size: 20px; }
+      .cta {
+        display: block;
+        width: 100%;
+        border: 0;
+        border-radius: 999px;
+        padding: 16px 20px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        background: var(--red);
+        text-decoration: none;
+        text-align: center;
+      }
+      .cta:active { transform: scale(0.98); }
+      .fine {
+        margin: 12px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+        line-height: 1.35;
+      }
     </style>
   </head>
-  <body></body>
+  <body>
+    <p class="kicker">ДМБ · именной подарок</p>
+    <h1>Собери свой <span class="dmb">ДМБ</span> календарь</h1>
+    <div class="card">
+      <img class="preview" width="680" height="680" alt="Пример календаря" src="https://akhmadullins.github.io/eto-byl-son/assets/v2-red-preview.jpg" loading="eager" decoding="async">
+      <ul class="bullets">
+        <li>Имя, даты, свои фото в рамках</li>
+        <li>Готовый файл — печатаешь сам или у нас A2</li>
+        <li>Оплата за пару минут, без регистрации</li>
+      </ul>
+      <p class="price">Файл без водяного знака — <strong>349 ₽</strong></p>
+      <a class="cta" id="go" href="#">Собрать календарь</a>
+      <p class="fine">Нажимая кнопку, откроется конструктор на GitHub Pages. Удобнее в Safari — зажмите ссылку.</p>
+    </div>
+    <script>
+      (function () {
+        var CONSTRUCTOR = "https://akhmadullins.github.io/eto-byl-son/";
+        function targetUrl() {
+          var qs = new URLSearchParams(location.search);
+          if (!qs.has("inapp")) qs.set("inapp", "1");
+          var tail = qs.toString();
+          return CONSTRUCTOR + (tail ? "?" + tail : "") + location.hash;
+        }
+        function goal(name) {
+          if (typeof ym !== "function") return;
+          try { ym(113666212, "reachGoal", name); } catch (e) { /* ignore */ }
+        }
+        goal("shop_calendar_show");
+        document.getElementById("go").addEventListener("click", function (e) {
+          e.preventDefault();
+          goal("shop_calendar_go");
+          location.href = targetUrl();
+        });
+      })();
+    </script>
+  </body>
 </html>
